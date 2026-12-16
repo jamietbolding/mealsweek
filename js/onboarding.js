@@ -116,8 +116,9 @@
       html: `<p class="near">${t('o.shop.near', { zip: esc(A.zip || '') })}</p><input class="field" id="q" placeholder="${esc(t('o.shop.search'))}" style="margin-top:.6rem;font-size:.95rem;padding:.7rem 1rem"><div class="shops"></div>`,
       init(el, ok) {
         const list = [...(SHOPS[A.country] || SHOPS.row), t('o.shop.other')], box = el.querySelector('.shops'), q = el.querySelector('#q');
-        const paint = () => { box.innerHTML = list.filter(s => s.toLowerCase().includes(q.value.toLowerCase()))
-          .map(s => `<button class="shop ${A.shop === s ? 'on' : ''}" data-s="${esc(s)}">${SHOP_LOGO[s] ? `<img src="img/shops/${SHOP_LOGO[s]}.png" alt="" width="44" height="44">` : ''}<span>${esc(s)}</span></button>`).join('');
+        const paint = () => { let hits = list.filter(s => s.toLowerCase().includes(q.value.trim().toLowerCase()));
+          if (!hits.length) hits = [list[list.length - 1]];   // nothing matches the search: still offer "Other" rather than a blank screen
+          box.innerHTML = hits.map(s => `<button class="shop ${A.shop === s ? 'on' : ''}" data-s="${esc(s)}">${SHOP_LOGO[s] ? `<img src="img/shops/${SHOP_LOGO[s]}.png" alt="" width="44" height="44">` : ''}<span>${esc(s)}</span></button>`).join('');
           box.querySelectorAll('.shop').forEach(b => b.onclick = () => { A.shop = b.dataset.s; MW.save(); paint(); }); ok(list.includes(A.shop)); };
         q.oninput = paint; paint();
       } }) },

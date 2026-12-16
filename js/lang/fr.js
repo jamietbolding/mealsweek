@@ -106,7 +106,7 @@ MW.addLang('fr', {
     'ap.oven': "Four",
     'ap.microwave': "Micro-ondes",
     'ap.airfryer': "Air fryer",
-    'ap.slow': "Mijoteuse",
+    'ap.slow': "Mijoteuse", 'ap.toaster': 'Grille-pain', 'ap.blender': 'Blender', 'ap.grill': 'Gril',
     'o.continue': "continuer",
     'o.lang.title': "choisis ta langue",
     'o.intro.tag': "planifie tes dîners selon ton budget, tes envies et ce qu'il y a dans ta cuisine",

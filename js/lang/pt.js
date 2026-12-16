@@ -106,7 +106,7 @@ MW.addLang('pt', {
     'ap.oven': 'Forno',
     'ap.microwave': 'Micro-ondas',
     'ap.airfryer': 'Air fryer',
-    'ap.slow': 'Slow cooker',
+    'ap.slow': 'Slow cooker', 'ap.toaster': 'Torradeira', 'ap.blender': 'Liquidificadora', 'ap.grill': 'Grelhador',
     'o.continue': 'continuar',
     'o.lang.title': 'escolhe o teu idioma',
     'o.intro.tag': 'planeia os jantares à medida do teu orçamento, dos teus desejos e do que tens na cozinha',

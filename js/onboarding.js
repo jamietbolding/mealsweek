@@ -22,38 +22,20 @@
     br: ['Carrefour', 'Pão de Açúcar', 'Assaí', 'Extra'],
     row: [1, 2, 3, 4].map(i => t('o.shop.row' + i))
   };
-  const APPLIANCES = [['hob', '🍳'], ['oven', '♨️'], ['microwave', '📟'], ['airfryer', '🍟'], ['slow', '🍲']];
-  const COMMON_DISLIKES = ['Vegetarian meals', 'Vegan meals', 'Mushrooms', 'Chicken', 'Fish', 'Beef', 'Pork', 'Prawns', 'Tomatoes', 'Cheese', 'Eggs', 'Rice', 'Pasta', 'Onions', 'Garlic', 'Chilli', 'Cream', 'Tofu', 'Olives', 'Coriander', 'Nuts'];
+  // Shop name → icon file in img/shops/. Shops without a good-quality icon show their name only.
+  const SHOP_LOGO = { 'Walmart': 'walmart', 'Kroger': 'kroger', 'Aldi': 'aldi', 'Lidl': 'lidl', 'Target': 'target', "Trader Joe's": 'trader-joes', 'Costco': 'costco',
+    'Whole Foods': 'whole-foods', 'Wegmans': 'wegmans', 'Tesco': 'tesco', 'Asda': 'asda', 'Morrisons': 'morrisons', 'Waitrose': 'waitrose', 'M&S': 'm-and-s', 'Co-op': 'co-op',
+    'Carrefour': 'carrefour', 'Albert Heijn': 'albert-heijn', 'Rewe': 'rewe', 'Edeka': 'edeka', 'Mercadona': 'mercadona', 'ICA': 'ica', 'Jumbo': 'jumbo',
+    'Woolworths': 'woolworths', 'Coles': 'coles', 'IGA': 'iga', 'Harris Farm': 'harris-farm', 'Metro': 'metro', 'No Frills': 'no-frills',
+    'New World': 'new-world', "Pak'nSave": 'paknsave', 'Four Square': 'four-square', 'Pão de Açúcar': 'pao-de-acucar', 'Assaí': 'assai', 'Extra': 'extra' };
+    const COMMON_DISLIKES = ['Vegetarian meals', 'Vegan meals', 'Mushrooms', 'Chicken', 'Fish', 'Beef', 'Pork', 'Prawns', 'Tomatoes', 'Cheese', 'Eggs', 'Rice', 'Pasta', 'Onions', 'Garlic', 'Chilli', 'Cream', 'Tofu', 'Olives', 'Coriander', 'Nuts'];
 
-  // Illustrated kitchen: each appliance is a tappable group, data-v is the appliance id.
-  const INK = 'stroke="#17130f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
-  const tick = (x, y) => `<g class="tick"><circle cx="${x}" cy="${y}" r="11" fill="#ff4f7b" ${INK}/><path d="M${x - 5} ${y}l4 4 6-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-  const appl = (v, inner) => `<g class="appl" data-v="${v}" tabindex="0" role="button" aria-label="${esc(t('ap.' + v))}">${inner}</g>`;
-  const KITCHEN = `<svg class="kitchen" viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">
-    <rect x="1.5" y="1.5" width="357" height="297" rx="18" fill="#ffe1e8" ${INK}/>
-    <rect x="3" y="92" width="354" height="76" fill="#fff"/>
-    <path d="M3 92h354M3 117h354M3 142h354M40 92v76M80 92v76M120 92v76M160 92v76M200 92v76M240 92v76M280 92v76M320 92v76" stroke="#17130f" stroke-width="1" opacity=".18"/>
-    <rect x="16" y="14" width="96" height="62" rx="6" fill="#ffd43b" ${INK}/><path d="M64 14v62M56 44v8M72 44v8" ${INK}/>
-    <rect x="248" y="14" width="96" height="62" rx="6" fill="#ffd43b" ${INK}/><path d="M296 14v62M288 44v8M304 44v8" ${INK}/>
-    <rect x="132" y="12" width="96" height="68" rx="6" fill="#cdeeff" ${INK}/><path d="M180 12v68M132 46h96" ${INK}/>
-    <path d="M150 80c-6-14 2-22 8-24M158 80c0-12 4-18 10-20" fill="none" stroke="#2f8f1f" stroke-width="3" stroke-linecap="round"/>
-    <rect x="144" y="78" width="26" height="14" rx="3" fill="#ff4f7b" ${INK}/>
-    <rect x="3" y="280" width="354" height="17" fill="#f3cfa0"/><path d="M3 280h354" ${INK}/>
-    <rect x="8" y="176" width="344" height="104" rx="5" fill="#cdbfff" ${INK}/>
-    <path d="M58 176v104M108 176v104M216 176v104M284 176v104M44 222v10M72 222v10M270 222v10M298 222v10" ${INK}/>
-    <rect x="4" y="164" width="352" height="13" rx="4" fill="#fff" ${INK}/>
-    ${appl('oven', `<rect class="body" x="112" y="180" width="100" height="98" rx="7" ${INK}/><rect x="124" y="208" width="76" height="54" rx="6" fill="#17130f" opacity=".85"/>
-      <path d="M130 198h64" ${INK}/><circle cx="128" cy="189" r="2.5" fill="#17130f"/><circle cx="140" cy="189" r="2.5" fill="#17130f"/><circle cx="184" cy="189" r="2.5" fill="#17130f"/><circle cx="196" cy="189" r="2.5" fill="#17130f"/>
-      <path d="M136 248h52M142 238h40" stroke="#ffd43b" stroke-width="2.5" stroke-linecap="round"/>${tick(206, 186)}`)}
-    ${appl('hob', `<rect class="body" x="112" y="156" width="100" height="10" rx="3" ${INK}/><ellipse class="body" cx="138" cy="156" rx="17" ry="4.5" ${INK}/><ellipse class="body" cx="186" cy="156" rx="17" ry="4.5" ${INK}/>
-      <rect x="170" y="136" width="32" height="18" rx="4" fill="#ff4f7b" ${INK}/><path d="M202 142h16" ${INK}/><path d="M178 130c-3-5 3-6 0-11M190 130c-3-5 3-6 0-11" fill="none" stroke="#17130f" stroke-width="2" stroke-linecap="round" opacity=".5"/>${tick(118, 142)}`)}
-    ${appl('microwave', `<rect class="body" x="14" y="114" width="84" height="50" rx="7" ${INK}/><rect x="21" y="121" width="52" height="36" rx="4" fill="#17130f" opacity=".85"/>
-      <circle cx="85" cy="127" r="3" fill="#17130f"/><circle cx="85" cy="139" r="3" fill="#17130f"/><path d="M80 152h10" ${INK}/>${tick(94, 116)}`)}
-    ${appl('slow', `<rect class="body" x="228" y="130" width="56" height="34" rx="12" ${INK}/><path class="body" d="M232 130q24-24 48 0z" ${INK}/><circle cx="256" cy="115" r="4" fill="#17130f"/>
-      <path d="M228 142h-6M284 142h6" ${INK}/><circle cx="256" cy="149" r="5" fill="#ffd43b" ${INK}/>${tick(282, 120)}`)}
-    ${appl('airfryer', `<rect class="body" x="298" y="102" width="50" height="62" rx="15" ${INK}/><rect x="304" y="130" width="38" height="28" rx="7" fill="#17130f" opacity=".85"/>
-      <rect x="317" y="138" width="12" height="15" rx="4" fill="#fff" ${INK}/><circle cx="323" cy="116" r="6" fill="#ffd43b" ${INK}/>${tick(344, 106)}`)}
-  </svg>`;
+  // Kitchen picker: a rendered kitchen (img/kitchen.jpg) with a tappable hotspot over each appliance.
+  // Positions are percentages of the image: [id, left, top, width, height, label placement].
+  const HOTSPOTS = [['microwave', 3.9, 17.8, 22.7, 14.2, 'l'], ['toaster', 28.5, 15.9, 12.5, 10.1, 'hi'], ['blender', 62.5, 12.9, 9.6, 13.8, ''], ['grill', 74.8, 19, 22.4, 14.2, 'r'],
+    ['airfryer', 4.1, 37.3, 14.3, 13.8, 'l'], ['hob', 33.2, 33.2, 34, 11.5, ''], ['slow', 80.6, 41.4, 16.7, 10.9, 'r'], ['oven', 39.6, 47.1, 20.8, 16, 'below']];
+  const KITCHEN = `<div class="k3d"><img src="img/kitchen.jpg" alt="" width="1024" height="1280">${HOTSPOTS.map(([v, l, tp, w, h, pos]) =>
+    `<button class="hot ${pos}" data-v="${v}" style="left:${l}%;top:${tp}%;width:${w}%;height:${h}%"><span class="tag">${esc(t('ap.' + v))}</span></button>`).join('')}</div>`;
 
   // ── generic option step (single or multi select) ──
   function choice(id, title, sub, opts, o = {}) {
@@ -63,7 +45,7 @@
         html: (o.before || '') + `<div class="opts ${o.grid ? 'grid' : ''}">` + opts.map(([v, l, e, s]) =>
           `<button class="opt" data-v="${v}">${e ? `<span class="em">${e}</span>` : ''}<span class="lb">${l}${s && !o.badge ? `<small>${s}</small>` : ''}</span>${s && o.badge ? `<span class="bdg">${s}</span>` : ''}</button>`).join('') + '</div>',
         init(el, ok) {
-          const btns = [...el.querySelectorAll('.opt, .appl')];
+          const btns = [...el.querySelectorAll('.opt, .hot')];
           const paint = () => {
             btns.forEach(b => { const on = o.multi ? sel.has(b.dataset.v) : sel === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
             ok(o.multi ? sel.size >= 1 : !!sel);
@@ -77,8 +59,7 @@
             }
             MW.save(); paint();
           };
-          btns.forEach(b => { b.onclick = () => pick(b.dataset.v);
-            b.onkeydown = e => { if (b.classList.contains('appl') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(b.dataset.v); } }; });
+          btns.forEach(b => { b.onclick = () => pick(b.dataset.v); });
           paint();
         } };
     } };
@@ -135,8 +116,8 @@
       init(el, ok) {
         const list = [...(SHOPS[A.country] || SHOPS.row), t('o.shop.other')], box = el.querySelector('.shops'), q = el.querySelector('#q');
         const paint = () => { box.innerHTML = list.filter(s => s.toLowerCase().includes(q.value.toLowerCase()))
-          .map(s => `<button class="shop ${A.shop === s ? 'on' : ''}">${esc(s)}</button>`).join('');
-          box.querySelectorAll('.shop').forEach(b => b.onclick = () => { A.shop = b.textContent; MW.save(); paint(); }); ok(list.includes(A.shop)); };
+          .map(s => `<button class="shop ${A.shop === s ? 'on' : ''}" data-s="${esc(s)}">${SHOP_LOGO[s] ? `<img src="img/shops/${SHOP_LOGO[s]}.png" alt="" width="44" height="44">` : ''}<span>${esc(s)}</span></button>`).join('');
+          box.querySelectorAll('.shop').forEach(b => b.onclick = () => { A.shop = b.dataset.s; MW.save(); paint(); }); ok(list.includes(A.shop)); };
         q.oninput = paint; paint();
       } }) },
 
@@ -180,8 +161,7 @@
         const add = () => { const v = f.value.trim(); if (v && !A.dislikes.includes(v)) { A.dislikes.push(v); MW.save(); } f.value = ''; paint(); };
         el.querySelector('#add').onclick = add; f.onkeydown = e => { if (e.key === 'Enter') add(); }; paint(); ok(true);
       } }) },
-    choice('appliances', t('o.appl.title'), t('o.appl.sub'), APPLIANCES.map(([v, e]) => [v, t('ap.' + v), e]),
-      { grid: true, multi: true, foot: t('o.appl.cta'), before: KITCHEN }),
+    choice('appliances', t('o.appl.title'), t('o.appl.sub'), [], { multi: true, foot: t('o.appl.cta'), before: KITCHEN }),
 
     { id: 'building', auto: true, view: () => ({ title: t('o.build.title', { name: name() }), noBack: true, noBar: true,
       html: `<div class="orbit">${[['🍋', 28, 8], ['🥑', 52, 2], ['🍒', 74, 12], ['🥒', 8, 26], ['🫑', 84, 28], ['🌽', 12, 68], ['🥬', 80, 70], ['🧄', 36, 84], ['🍆', 58, 86]]

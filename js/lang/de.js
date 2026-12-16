@@ -106,7 +106,7 @@ MW.addLang('de', {
     'ap.oven': 'Backofen',
     'ap.microwave': 'Mikrowelle',
     'ap.airfryer': 'Airfryer',
-    'ap.slow': 'Slow Cooker',
+    'ap.slow': 'Slow Cooker', 'ap.toaster': 'Toaster', 'ap.blender': 'Mixer', 'ap.grill': 'Grill',
     'o.continue': 'Weiter',
     'o.lang.title': 'Wähle deine Sprache',
     'o.intro.tag': 'Plane dein Abendessen nach deinem Budget, deinen Gelüsten und dem, was deine Küche hergibt',

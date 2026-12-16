@@ -50,7 +50,7 @@
     'diet.vegetarian': 'Vegetarian', 'diet.vegan': 'Vegan', 'diet.pescatarian': 'Pescatarian',
     'al.gluten': 'Gluten free', 'al.dairy': 'Dairy free', 'al.nuts': 'Nut free', 'al.egg': 'Egg free', 'al.shellfish': 'Shellfish free', 'al.sesame': 'Sesame free', 'al.soy': 'Soy free',
     'alc.gluten': 'gluten', 'alc.dairy': 'dairy', 'alc.nuts': 'nuts', 'alc.egg': 'egg', 'alc.shellfish': 'shellfish', 'alc.sesame': 'sesame', 'alc.soy': 'soy',
-    'ap.hob': 'Hob / stovetop', 'ap.oven': 'Oven', 'ap.microwave': 'Microwave', 'ap.airfryer': 'Air fryer', 'ap.slow': 'Slow cooker',
+    'ap.hob': 'Hob / stovetop', 'ap.oven': 'Oven', 'ap.microwave': 'Microwave', 'ap.airfryer': 'Air fryer', 'ap.slow': 'Slow cooker', 'ap.toaster': 'Toaster', 'ap.blender': 'Blender', 'ap.grill': 'Grill',
 
     // ── onboarding ──
     'o.continue': 'continue',

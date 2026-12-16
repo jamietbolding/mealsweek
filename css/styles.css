@@ -344,3 +344,26 @@ h1,h2,h3,.opt,.chip,.pill{overflow-wrap:anywhere}
 .pill{white-space:normal}
 /* Casing comes from the translations (German capitalises nouns), not from CSS. */
 .flow-body>h1,.flow-foot .btn{text-transform:none}
+
+/* ───── Supermarket tiles with logos ───── */
+.shop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;font-size:.72rem;line-height:1.15;padding:.5rem .3rem}
+.shop img{width:44px;height:44px;object-fit:contain;border-radius:9px;background:#fff}
+.shop:not(:has(img)){font-size:.9rem}
+.shop.on{background:var(--green)}
+
+/* ───── Rendered kitchen with tappable appliances ───── */
+.k3d{position:relative;margin:.4rem -1.25rem 0}
+.k3d img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
+.hot{position:absolute;border-radius:16px;border:3.5px solid transparent;padding:0;transition:background .15s,border-color .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.hot:hover{background:rgba(255,255,255,.28)}
+.hot.on{border-color:var(--green);background:rgba(185,242,63,.1);box-shadow:0 0 0 2px var(--ink)}
+.hot:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.hot .tag{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--bg);border:2px solid var(--ink);border-radius:999px;padding:.18rem .6rem;font:700 .74rem 'Bricolage Grotesque',sans-serif;box-shadow:2px 2px 0 var(--ink);transition:background .15s}
+.hot.on .tag{background:var(--green)}
+.hot.on .tag::before{content:'✓ '}
+.hot.l .tag{left:-4px;transform:none}
+.hot.r .tag{left:auto;right:-4px;transform:none}
+.hot.hi .tag{bottom:calc(100% + 16px)}
+.hot.below .tag{bottom:auto;top:calc(100% - 14px)}
+.hot.hi .tag{left:40%;transform:none;bottom:calc(100% + 20px)}
+@media(min-width:700px){.k3d{margin-inline:0}.hot .tag{font-size:.85rem}}

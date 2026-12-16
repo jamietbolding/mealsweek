@@ -106,7 +106,7 @@ MW.addLang('nl', {
     'ap.oven': "Oven",
     'ap.microwave': "Magnetron",
     'ap.airfryer': "Airfryer",
-    'ap.slow': "Slowcooker",
+    'ap.slow': "Slowcooker", 'ap.toaster': 'Broodrooster', 'ap.blender': 'Blender', 'ap.grill': 'Grill',
     'o.continue': "verder",
     'o.lang.title': "kies je taal",
     'o.intro.tag': "plan je avondeten rond je budget, waar je zin in hebt en wat er in je keuken staat",

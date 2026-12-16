@@ -106,7 +106,7 @@ MW.addLang('sv', {
     'ap.oven': 'Ugn',
     'ap.microwave': 'Mikro',
     'ap.airfryer': 'Airfryer',
-    'ap.slow': 'Slow cooker',
+    'ap.slow': 'Slow cooker', 'ap.toaster': 'Brödrost', 'ap.blender': 'Mixer', 'ap.grill': 'Grill',
     'o.continue': 'fortsätt',
     'o.lang.title': 'välj språk',
     'o.intro.tag': 'planera middagar efter din budget, dina sug och det du har i köket',

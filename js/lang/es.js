@@ -106,7 +106,7 @@ MW.addLang('es', {
     'ap.oven': 'Horno',
     'ap.microwave': 'Microondas',
     'ap.airfryer': 'Freidora de aire',
-    'ap.slow': 'Olla lenta',
+    'ap.slow': 'Olla lenta', 'ap.toaster': 'Tostadora', 'ap.blender': 'Batidora', 'ap.grill': 'Grill',
     'o.continue': 'continuar',
     'o.lang.title': 'elige tu idioma',
     'o.intro.tag': 'planifica tus cenas según tu presupuesto, tus antojos y lo que tienes en la cocina',

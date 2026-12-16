@@ -38,7 +38,7 @@ window.MW = (() => {
   // Every event carries the paywall variant, language and currency so funnels can be split by them.
   // Events go to window.dataLayer (GTM/GA4) and Mixpanel if its snippet is on the page.
   function track(event, props = {}) {
-    const p = { ...props, variant: state.variant, language: lang(), currency: currency(), ts: Date.now() };
+    const p = { ...props, ...(state.creator ? { creator: true } : {}), variant: state.variant, language: lang(), currency: currency(), ts: Date.now() };
     (window.dataLayer = window.dataLayer || []).push({ event, ...p });
     if (window.mixpanel && window.mixpanel.track) window.mixpanel.track(event, p);
     try {

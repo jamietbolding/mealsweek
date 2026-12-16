@@ -19,5 +19,7 @@ window.MW_CONFIG = {
   // (no card taken, membership unlocked straight away).
   // Set each link's success URL to  https://mealsweek.com/app.html?checkout=success
   // To charge in several currencies, enable them on the Stripe price behind each link.
-  stripeLinks: { trial: '', paynow: '' }
+  stripeLinks: { trial: '', paynow: '' },
+  // Creator flow (/creator/): PBKDF2-SHA256 hash of the access password. The password itself is never stored here.
+  creatorHash: '5377e933b2de34408fc2b92b93f9656f688072da6eb415dc08bf6ead23e6050d'
 };

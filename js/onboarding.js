@@ -5,6 +5,7 @@
   const C = MW.config, esc = MW.esc, t = MW.t;
   const root = document.getElementById('flow');
   const retake = new URLSearchParams(location.search).has('retake');
+  const CR = !!S.creator;               // creator flow (unlocked at /creator/): starts at the zip step and skips the paywall
   if (S.member && !retake) { location.replace('app.html'); return; }
   document.title = t('nav.cta') + ' — MealsWeek.com';
   const LOGO = '<span class="logo">meals<b>week</b><i>.com</i></span>';
@@ -172,7 +173,8 @@
         setTimeout(() => {
           S.plan = MW.planner.generate(A); S.checked = {}; MW.save();
           MW.track('plan_generated', { meals: S.plan.days.length });
-          if (S.member) location.replace('app.html'); else next();
+          if (CR && !S.member) { S.member = { email: 'creator', creator: true, variant: V, startedAt: Date.now(), trialEnds: null, renews: Date.now() + 365 * 864e5 }; MW.save(); MW.track('creator_flow_completed'); }
+          if (S.member) location.replace(CR ? 'app.html?welcome=1' : 'app.html'); else next();
         }, 3500);
       } }) },
 
@@ -226,9 +228,10 @@
 
   const skipped = s => s.skip && s.skip();
   function next() { let j = idx + 1; while (steps[j] && skipped(steps[j])) j++; if (steps[j]) show(j); }
-  function prev() { let j = idx - 1; while (j >= 0 && (skipped(steps[j]) || steps[j].auto)) j--; if (j < 0) location.href = 'index.html'; else show(j); }
+  function prev() { let j = idx - 1; while (j >= 0 && (skipped(steps[j]) || steps[j].auto)) j--; if (CR && j < iFirst) location.href = 'creator/'; else if (j < 0) location.href = 'index.html'; else show(j); }
 
-  const iName = steps.findIndex(s => s.id === 'name'), iBuild = steps.findIndex(s => s.id === 'building');
+  const iBuild = steps.findIndex(s => s.id === 'building'), iFirst = steps.findIndex(s => s.id === 'zip');
+  const iName = CR ? iFirst : steps.findIndex(s => s.id === 'name');
   function show(i) {
     idx = i; const st = steps[i], v = st.view();
     S.step = st.id; MW.save();
@@ -247,6 +250,7 @@
 
   let start = 0;
   if (retake) start = iName;
+  else if (CR && !(S.step && steps.findIndex(s => s.id === S.step) >= iFirst)) start = iFirst;
   else if (S.step) { const j = steps.findIndex(s => s.id === S.step); if (j > 0 && (j < iBuild || S.plan)) start = j; }
   if (start === 0) MW.track('onboarding_started');
   show(start);

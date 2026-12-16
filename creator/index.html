@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator access — MealsWeek.com</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fff8ea">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23b9f23f'/><text x='50' y='70' font-size='58' text-anchor='middle'>🥗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<style>
+.cgate label{display:block;font:700 .8rem 'Bricolage Grotesque',sans-serif;margin:1.1rem 0 .35rem}
+.cgate select.field{appearance:auto;cursor:pointer}
+.cgate .err{color:var(--pink);font-weight:700;font-size:.85rem;min-height:1.3em;margin-top:.5rem}
+.cgate .tagline{display:inline-block;background:var(--pink);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:.15rem .7rem;font:700 .72rem 'Bricolage Grotesque',sans-serif;box-shadow:2px 2px 0 var(--ink);margin:1.2rem 0 .2rem;transform:rotate(-2deg)}
+</style>
+</head>
+<body>
+<div class="flow cgate">
+  <header class="flow-top"><a class="logo" href="../index.html">meals<b>week</b><i>.com</i></a></header>
+  <main class="flow-body">
+    <span class="tagline">creators only</span>
+    <h1>creator access</h1>
+    <p class="sub" id="sub">Enter the creator password to start a clean run of the flow from the zip page.</p>
+    <form id="form" autocomplete="off">
+      <div id="pwrow">
+        <label for="pw">Password</label>
+        <input class="field" id="pw" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
+      </div>
+      <label for="lang">Language</label>
+      <select class="field" id="lang"></select>
+      <label for="country">Country</label>
+      <select class="field" id="country">
+        <option value="us">🇺🇸 United States (USD)</option>
+        <option value="eu">🇪🇺 Europe (EUR)</option>
+        <option value="uk">🇬🇧 United Kingdom (GBP)</option>
+        <option value="au">🇦🇺 Australia (AUD)</option>
+        <option value="ca">🇨🇦 Canada (CAD)</option>
+        <option value="nz">🇳🇿 New Zealand (NZD)</option>
+        <option value="br">🇧🇷 Brazil (BRL)</option>
+        <option value="row">🌍 Rest of the world (USD)</option>
+      </select>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </main>
+  <footer class="flow-foot"><button class="btn cta" id="go" form="form">start a new take</button>
+    <p class="under">Starting a new take clears the previous plan on this device.</p></footer>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/store.js"></script>
+<script>
+(() => {
+  const UNLOCK = 'mw_creator', HASH = MW_CONFIG.creatorHash, $ = id => document.getElementById(id);
+  const prefs = (() => { try { return JSON.parse(localStorage.getItem(UNLOCK)) || {}; } catch (e) { return {}; } })();
+  $('lang').innerHTML = MW.LANGS.map(l => `<option value="${l[0]}">${l[2]} ${l[1]}</option>`).join('');
+  $('lang').value = prefs.lang || 'en'; $('country').value = prefs.country || 'us';
+  // This device stays unlocked only while the password hash it unlocked with is still the current one.
+  const unlocked = prefs.hash === HASH;
+  if (unlocked) { $('pwrow').hidden = true; $('sub').textContent = 'This device is unlocked. Pick a market and start a clean run from the zip page.'; }
+  else $('pw').focus();
+
+  async function hash(pw) {
+    const enc = new TextEncoder(), key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('mealsweek.com/creator'), iterations: 150000 }, key, 256);
+    return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  $('form').onsubmit = async e => {
+    e.preventDefault(); $('err').textContent = ''; $('go').disabled = true;
+    if (!unlocked && await hash($('pw').value.trim()) !== HASH) {
+      await new Promise(r => setTimeout(r, 600));
+      $('err').textContent = 'That password is not right.'; $('go').disabled = false; $('pw').select(); return;
+    }
+    const lang = $('lang').value, country = $('country').value;
+    localStorage.setItem(UNLOCK, JSON.stringify({ hash: HASH, lang, country }));
+    // A fresh state for every take: no previous answers, plan or membership.
+    localStorage.setItem('mw_state_v1', JSON.stringify({ creator: true, lang, step: 'zip', answers: { country } }));
+    location.href = '../start.html';
+  };
+})();
+</script>
+</body>
+</html>

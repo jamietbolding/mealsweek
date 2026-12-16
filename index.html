@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MealsWeek.com — your whole week of dinners, planned for 2027</title>
+<meta name="description" content="MealsWeek.com plans your entire week of dinners around your budget, your tastes and your kitchen. Save time, save money and eat well in 2027.">
+<meta name="theme-color" content="#b9f23f">
+<meta property="og:title" content="MealsWeek.com — dinner, sorted. Every week of 2027.">
+<meta property="og:description" content="A full week of dinners planned in 5 minutes, with the grocery list done for you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mealsweek.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23b9f23f'/><text x='50' y='70' font-size='58' text-anchor='middle'>🥗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- Text marked data-i18n is replaced with the visitor's language from js/i18n.js and js/lang/*.js.
+     The English here is the fallback and what search engines read first. -->
+<div class="wrap">
+  <nav class="nav">
+    <a class="logo" href="index.html">meals<b>week</b><i>.com</i></a>
+    <div class="nav-links">
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#why" data-i18n="nav.why">Why it works</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="app.html" data-i18n="nav.login">Log in</a>
+      <span id="switcher-top"></span>
+      <a class="btn nav-cta" href="start.html" data-cta="nav" data-i18n="nav.cta">build my week</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="badge" data-i18n="hero.badge">🎉 new year, new dinner routine</span>
+      <h1 data-i18n="hero.h1">dinner, sorted.<br>every week of <em>2027.</em></h1>
+      <p class="lead" data-i18n="hero.lead">MealsWeek.com plans your entire week of dinners around your budget, your cravings and the kitchen you actually have, then writes the grocery list for you. Less scrolling, less waste, better food.</p>
+      <a class="btn big" href="start.html" data-cta="hero" data-i18n="hero.cta">build my January plan →</a>
+      <p class="fine" data-i18n="hero.fine">Takes about 5 minutes. No cooking skills required.</p>
+    </div>
+    <div class="phone" aria-hidden="true" id="phone"></div>
+  </header>
+</div>
+
+<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+<div class="wrap">
+  <section id="why">
+    <h2 data-i18n="why.h">the resolution that <span class="hl pink">actually sticks</span></h2>
+    <p class="kicker" data-i18n="why.k">Most January plans fall over by week three because they ask for willpower at 6pm. MealsWeek.com makes the decision for you before the week starts.</p>
+    <div class="grid4">
+      <div class="card"><div class="ic">⏱️</div><h3 data-i18n="why.1h">save time</h3><p data-i18n="why.1p">No more "what's for dinner?" Your week is picked, scheduled and listed in about five minutes.</p></div>
+      <div class="card"><div class="ic">💸</div><h3 data-i18n="why.2h">save money</h3><p data-i18n="why.2p">Set a weekly budget and we plan to it. One list, one shop, far fewer impulse buys and binned leftovers.</p></div>
+      <div class="card"><div class="ic">🥦</div><h3 data-i18n="why.3h">eat healthy</h3><p data-i18n="why.3p">Real dinners built around your dietary needs and allergies, with calories shown on every recipe.</p></div>
+      <div class="card"><div class="ic">✨</div><h3 data-i18n="why.4h">live your best 2027</h3><p data-i18n="why.4p">Evenings back, less stress, food you look forward to. Small habit, big year.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 data-i18n="how.h">your week in <span class="hl">three steps</span></h2>
+    <p class="kicker" data-i18n="how.k">Tell us how you eat. We'll do the rest.</p>
+    <div class="grid3">
+      <div class="card"><div class="step-n">1</div><h3 data-i18n="how.1h">answer a few quick questions</h3><p data-i18n="how.1p">Budget, household size, cooking days, allergies, dislikes and the appliances in your kitchen.</p></div>
+      <div class="card"><div class="step-n">2</div><h3 data-i18n="how.2h">get your week of dinners</h3><p data-i18n="how.2p">A plan matched to you. Don't fancy something? Swap it with one tap.</p></div>
+      <div class="card"><div class="step-n">3</div><h3 data-i18n="how.3h">shop once, cook all week</h3><p data-i18n="how.3p">Your grocery list is scaled to your household and ready to tick off in the aisle.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="band lime">
+      <h2 data-i18n="band.h">plan your week in minutes</h2>
+      <p data-i18n="band.p">Less time choosing recipes, checking cupboards and wandering the supermarket.</p>
+      <div class="compare">
+        <div class="us"><i></i><b>5m</b><small data-i18n="cmp.with">with MealsWeek.com</small></div>
+        <div class="them"><i></i><b>60m</b><small data-i18n="cmp.without">without</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="lib.h">70 dinners. <span class="hl yellow">zero boring ones.</span></h2>
+    <p class="kicker" data-i18n="lib.k">Members get the full recipe library as well as their weekly plan: speedy meals, fakeaways, family favourites, slow cooker and air fryer dinners, veggie and vegan.</p>
+    <div class="grid4" id="samples"></div>
+  </section>
+
+  <section id="faq">
+    <h2 data-i18n="faq.h">questions, answered</h2>
+    <p class="kicker">&nbsp;</p>
+    <div class="faq">
+      <details><summary data-i18n="faq.q1">What do I get?</summary><p data-i18n="faq.a1">A personalised week of dinners, a grocery list scaled to your household, and full access to the MealsWeek.com recipe library.</p></details>
+      <details><summary data-i18n="faq.q2">How much does it cost?</summary><p data-i18n="faq.a2">MealsWeek.com is $39.99 a year, which works out at $3.33 a month. You can cancel any time from your settings.</p></details>
+      <details><summary data-i18n="faq.q3">Can it handle allergies and dietary needs?</summary><p data-i18n="faq.a3">Yes. Tell us about vegetarian, vegan or pescatarian diets and common allergies and we'll only plan meals that fit.</p></details>
+      <details><summary data-i18n="faq.q4">I only have an air fryer and a microwave. Will it work?</summary><p data-i18n="faq.a4">Yes. We ask which appliances you have and only pick recipes you can actually cook.</p></details>
+      <details><summary data-i18n="faq.q5">Do I need to be a good cook?</summary><p data-i18n="faq.a5">No. Every recipe is three simple steps with everyday ingredients.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="band">
+      <h2 data-i18n="cta.h">make 2027 the year dinner plans itself</h2>
+      <p data-i18n="cta.p">Build your first week now and start January ahead.</p>
+      <a class="btn" href="start.html" data-cta="footer" data-i18n="hero.cta">build my January plan →</a>
+    </div>
+  </section>
+
+  <footer class="site">
+    <span>© 2027 MealsWeek.com</span>
+    <span id="switcher-foot"></span>
+    <span><a href="#" data-i18n="foot.terms">Terms</a><a href="#" data-i18n="foot.privacy">Privacy</a><a href="#" data-i18n="foot.contact">Contact</a></span>
+  </footer>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/i18n.js"></script>
+<script>MW.loadLang()</script>
+<script src="js/recipes.js"></script>
+<script>
+  const t = MW.t, byId = id => MW_RECIPES.find(x => x.id === id);
+  MW.variant();
+  MW.applyI18n();
+  document.title = t('meta.title');
+  document.querySelector('meta[name=description]').content = t('meta.desc');
+  document.getElementById('switcher-top').innerHTML = MW.switcher();
+  document.getElementById('switcher-foot').innerHTML = MW.switcher();
+
+  // Phone mock-up: a sample week in the visitor's language and currency.
+  const week = [['mon', 'creamy-tuscan-chicken'], ['tue', 'crispy-pork-noodles'], ['wed', 'pan-fried-teriyaki-salmon'], ['thu', 'butter-bean-carbonara']];
+  const cost = week.reduce((s, [, id]) => s + byId(id).c * 2, 0) * 1.9, budget = Math.ceil(cost * MW.fx() * 1.25 / 10) * 10;
+  document.getElementById('phone').innerHTML = `<div class="hi">${t('greet.evening')}</div><h4>${t('chef')}!</h4>
+    <div class="stats"><div class="stat">${t('phone.cost')}<b>${MW.money(cost)} <span style="font-size:.6rem;color:#7a746a">/ ${budget}</span></b></div>
+    <div class="stat blue">${t('phone.list')}<b>0/24</b></div></div>` +
+    week.map(([d, id]) => { const r = byId(id); return `<div class="dlabel">${t('day.' + d)}</div>
+      <div class="mini"><div class="th">${r.e}</div><div><b>${MW.esc(MW.rn(r))}</b><small>⏱ ${r.t}m · 👤 2</small></div></div>`; }).join('');
+
+  const mq = [1, 2, 3, 4].map(i => `<span>${t('mq.' + i)}</span><span>★</span>`).join('');
+  document.getElementById('marquee').innerHTML = mq.repeat(4);
+
+  document.getElementById('samples').innerHTML = ['honey-garlic-chicken-stir-fry', 'smash-burger-tacos', 'thai-green-prawn-curry', 'caprese-gnocchi-traybake'].map(id => {
+    const r = byId(id);
+    return `<div class="card"><div class="ic">${r.e}</div><h3>${MW.esc(MW.rn(r))}</h3><p>⏱ ${r.t} min · ${r.k} kcal</p></div>`;
+  }).join('');
+
+  MW.track('landing_viewed');
+  document.querySelectorAll('[data-cta]').forEach(a =>
+    a.addEventListener('click', () => MW.track('landing_cta_clicked', { placement: a.dataset.cta })));
+</script>
+</body>
+</html>
